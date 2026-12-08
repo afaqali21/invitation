@@ -235,13 +235,13 @@ export default function NikkahVideoStage({
               className="flex flex-col items-center justify-center gap-3 w-full"
             >
               {INVITATION_CONFIG.grandfatherName && (
-                <div className="flex flex-col items-center gap-0.5 mb-0.5">
+                <div className="flex flex-col items-center gap-1 mb-1">
                   {INVITATION_CONFIG.grandfatherBlessingLine && (
-                    <span className="font-cormorant-luxury italic text-sm sm:text-base text-[#6D563B]">
+                    <span className="font-cormorant-luxury italic  text-sm sm:text-base text-[#5C4934]">
                       {INVITATION_CONFIG.grandfatherBlessingLine}
                     </span>
                   )}
-                  <h2 className="font-cinzel-luxury text-base sm:text-lg font-bold tracking-[0.2em] text-gold-embossed">
+                  <h2 className="font-cinzel-luxury text-xl pt-5 sm:text-2xl font-bold tracking-[0.22em] text-[#9E6B10] leading-tight">
                     {INVITATION_CONFIG.grandfatherName}
                   </h2>
                 </div>
@@ -253,7 +253,7 @@ export default function NikkahVideoStage({
 
               <OrnamentalGoldDivider className="my-0.5" />
 
-              <div className="flex flex-col items-center gap-2 my-0.5 px-4 py-3.5 rounded-2xl bg-[#FFFDF8]/75 border border-[#DFC38A]/50 shadow-[0_10px_30px_rgba(176,131,40,0.08)] w-full">
+              <div className="flex flex-col items-center gap-2 my-0.5 px-4 py-3.5 rounded-2xl  w-full">
                 <h3 className="font-cinzel-luxury text-sm sm:text-base font-bold tracking-[0.16em] text-[#0F3D2E]">
                   {INVITATION_CONFIG.parentsSetOne}
                 </h3>
