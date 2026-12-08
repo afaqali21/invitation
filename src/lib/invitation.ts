@@ -15,7 +15,7 @@ export interface ScheduleEvent {
 export interface NikkahInvitationConfig {
   // Bismillah & Opening
   bismillahArabic: string;
-
+  bismillahTransliteration?: string;
   bismillahTranslation: string;
 
   // Parents' & Family Invitation

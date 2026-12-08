@@ -206,9 +206,11 @@ export default function NikkahVideoStage({
 
               <OrnamentalGoldDivider className="my-0.5" />
 
-              <h1 className="font-cinzel-luxury text-xs sm:text-sm font-bold tracking-[0.22em] text-[#0F3D2E] leading-relaxed">
-                {INVITATION_CONFIG.bismillahTransliteration}
-              </h1>
+              {INVITATION_CONFIG.bismillahTransliteration && (
+                <h1 className="font-cinzel-luxury text-xs sm:text-sm font-bold tracking-[0.22em] text-[#0F3D2E] leading-relaxed">
+                  {INVITATION_CONFIG.bismillahTransliteration}
+                </h1>
+              )}
 
               <p className="font-cormorant-luxury text-[11px] sm:text-xs tracking-[0.18em] uppercase text-[#6D563B] max-w-[265px] leading-relaxed">
                 {INVITATION_CONFIG.bismillahTranslation}
