@@ -137,6 +137,25 @@ export default function RSVPForm() {
             <Calendar className="w-3 h-3 text-[#C59A45]" />
             <span>Kindly Respond by {rsvp.deadline}</span>
           </div>
+
+          {/* Family RSVP Names */}
+          {rsvp.contacts && rsvp.contacts.length > 0 && (
+            <div className="mt-4 pt-3 border-t border-[#DFC38A]/45">
+              <span className="font-cinzel-luxury text-[10px] tracking-[0.26em] uppercase text-[#8C6D2D] font-semibold block mb-2">
+                R.S.V.P.
+              </span>
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 max-w-xs mx-auto">
+                {rsvp.contacts.map((name) => (
+                  <span
+                    key={name}
+                    className="font-serif-luxury text-xs sm:text-sm font-semibold text-[#0F3D2E] tracking-wide"
+                  >
+                    {name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* ================= CONDITIONAL CONTENT: FORM OR SUCCESS ================= */}

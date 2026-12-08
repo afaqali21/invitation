@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, HeartHandshake, Clock } from "lucide-react";
+import { Sparkles, HeartHandshake, Clock, Calendar } from "lucide-react";
 import { INVITATION_CONFIG } from "@/lib/invitation";
 
 interface TimeLeft {
@@ -59,9 +59,26 @@ function calculateTimeLeft(): TimeLeft {
   };
 }
 
+function getFormattedTargetDate(): string {
+  if (
+    INVITATION_CONFIG.date &&
+    !INVITATION_CONFIG.date.includes("[ADD")
+  ) {
+    return INVITATION_CONFIG.date;
+  }
+  const epoch = getEventTargetEpoch();
+  return new Date(epoch).toLocaleDateString("en-US", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: INVITATION_CONFIG.timezone || "Asia/Karachi",
+  });
+}
+
 export default function Countdown() {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(calculateTimeLeft);
   const [mounted, setMounted] = useState(false);
+  const formattedTargetDate = getFormattedTargetDate();
 
   useEffect(() => {
     setMounted(true);
@@ -85,7 +102,7 @@ export default function Countdown() {
       className="w-full my-6 sm:my-8 flex flex-col items-center"
     >
       {/* Refined Section Heading */}
-      <div className="flex items-center justify-center gap-2 mb-4 sm:mb-5">
+      <div className="flex items-center justify-center gap-2 mb-3">
         <span className="w-6 sm:w-10 h-[1px] bg-gradient-to-r from-transparent via-[#C59A45]/50 to-[#C59A45]" />
         <div className="flex items-center gap-1.5 text-[#8C6D2D]">
           <Clock className="w-3.5 h-3.5 text-[#C59A45]" />
@@ -94,6 +111,17 @@ export default function Countdown() {
           </h3>
         </div>
         <span className="w-6 sm:w-10 h-[1px] bg-gradient-to-l from-transparent via-[#C59A45]/50 to-[#C59A45]" />
+      </div>
+
+      {/* Countdown Target Date & Days Remaining Badge */}
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFDF8] border border-[#C59A45]/45 shadow-xs mb-4">
+        <Calendar className="w-3.5 h-3.5 text-[#C59A45]" />
+        <span className="font-cinzel-luxury text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-[#0F3D2E] font-semibold">
+          {formattedTargetDate}
+          {!timeLeft.isPassed && mounted
+            ? ` • ${timeLeft.days} ${timeLeft.days === 1 ? "Day" : "Days"} Left`
+            : ""}
+        </span>
       </div>
 
       <AnimatePresence mode="wait">
@@ -182,7 +210,7 @@ export default function Countdown() {
 
             {/* Timezone Indicator */}
             <p className="text-center font-cinzel-luxury text-[9px] sm:text-[10px] text-[#9E834D] tracking-widest uppercase mt-3 opacity-80">
-              PKT Timezone (UTC+5) • Rahim Yar Khan
+              PKT Timezone (UTC+5)
             </p>
           </motion.div>
         )}
