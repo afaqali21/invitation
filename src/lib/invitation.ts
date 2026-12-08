@@ -15,10 +15,12 @@ export interface ScheduleEvent {
 export interface NikkahInvitationConfig {
   // Bismillah & Opening
   bismillahArabic: string;
-  bismillahTransliteration: string;
+
   bismillahTranslation: string;
 
-  // Parents' Invitation
+  // Parents' & Family Invitation
+  grandfatherBlessingLine?: string;
+  grandfatherName?: string;
   parentsBismillahLine: string;
   parentsSetOne: string;
   parentsConnector: string;
@@ -96,10 +98,11 @@ export interface NikkahInvitationConfig {
 export const INVITATION_CONFIG: NikkahInvitationConfig = {
   // --- SCENE 1: OPENING BISMILLAH ---
   bismillahArabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-  bismillahTransliteration: "BISMILLAH-IR-RAHMAN-IR-RAHEEM",
   bismillahTranslation: "IN THE NAME OF ALLAH, THE MOST MERCIFUL",
 
-  // --- SCENE 2: PARENTS' INVITATION ---
+  // --- SCENE 2: PARENTS' & FAMILY INVITATION ---
+  grandfatherBlessingLine: "With the blessings of",
+  grandfatherName: "MR. AKRAM SHAH",
   parentsBismillahLine: "With great pleasure and gratitude to Almighty Allah,",
   parentsSetOne: "MR. & MRS. TOQEER ASLAM",
   parentsConnector: "AND",
@@ -174,10 +177,11 @@ export const INVITATION_CONFIG: NikkahInvitationConfig = {
     declineLabel: "Regretfully Decline",
     buttonText: "Confirm RSVP",
     contacts: [
-      "Abdul Moqeet",
-      "Abdul Mana",
       "Naveed Akram",
+      "Abdul Moqeet",
+      "Abdul Manan",
       "Junaid Akram",
+      "Shoaib Aslam",
     ],
   },
   closingText: "We look forward to celebrating this blessed occasion with you.",

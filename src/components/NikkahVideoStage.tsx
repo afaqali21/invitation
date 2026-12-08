@@ -223,38 +223,51 @@ export default function NikkahVideoStage({
             />
           </section>
 
-          {/* ---------- SECTION 2: PARENTS' INVITATION ---------- */}
-          <section className="relative w-full h-full snap-start snap-always flex flex-col items-center justify-center px-10 sm:px-12 py-16 text-center">
+          {/* ---------- SECTION 2: PARENTS' & FAMILY INVITATION ---------- */}
+          <section className="relative w-full h-full snap-start snap-always flex flex-col items-center justify-center px-10 sm:px-12 py-14 text-center">
             <motion.div
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.5 }}
               transition={{ duration: 0.85, ease: "easeOut" }}
-              className="flex flex-col items-center justify-center gap-4 w-full"
+              className="flex flex-col items-center justify-center gap-3 w-full"
             >
-              <p className="font-cormorant-luxury italic text-base sm:text-lg text-[#5C4934] max-w-[280px] leading-relaxed">
+              {INVITATION_CONFIG.grandfatherName && (
+                <div className="flex flex-col items-center gap-0.5 mb-0.5">
+                  {INVITATION_CONFIG.grandfatherBlessingLine && (
+                    <span className="font-cormorant-luxury italic text-sm sm:text-base text-[#6D563B]">
+                      {INVITATION_CONFIG.grandfatherBlessingLine}
+                    </span>
+                  )}
+                  <h2 className="font-cinzel-luxury text-base sm:text-lg font-bold tracking-[0.2em] text-gold-embossed">
+                    {INVITATION_CONFIG.grandfatherName}
+                  </h2>
+                </div>
+              )}
+
+              <p className="font-cormorant-luxury italic text-sm sm:text-base text-[#5C4934] max-w-[280px] leading-relaxed">
                 {INVITATION_CONFIG.parentsBismillahLine}
               </p>
 
               <OrnamentalGoldDivider className="my-0.5" />
 
-              <div className="flex flex-col items-center gap-2.5 my-1 px-4 py-4 rounded-2xl bg-[#FFFDF8]/75 border border-[#DFC38A]/50 shadow-[0_10px_30px_rgba(176,131,40,0.08)] w-full">
-                <h2 className="font-cinzel-luxury text-base sm:text-lg font-bold tracking-[0.16em] text-[#0F3D2E]">
+              <div className="flex flex-col items-center gap-2 my-0.5 px-4 py-3.5 rounded-2xl bg-[#FFFDF8]/75 border border-[#DFC38A]/50 shadow-[0_10px_30px_rgba(176,131,40,0.08)] w-full">
+                <h3 className="font-cinzel-luxury text-sm sm:text-base font-bold tracking-[0.16em] text-[#0F3D2E]">
                   {INVITATION_CONFIG.parentsSetOne}
-                </h2>
+                </h3>
 
                 <span className="font-script-luxury text-2xl text-[#B88628]">
                   {INVITATION_CONFIG.parentsConnector}
                 </span>
 
-                <h2 className="font-cinzel-luxury text-base sm:text-lg font-bold tracking-[0.16em] text-[#0F3D2E]">
+                <h3 className="font-cinzel-luxury text-sm sm:text-base font-bold tracking-[0.16em] text-[#0F3D2E]">
                   {INVITATION_CONFIG.parentsSetTwo}
-                </h2>
+                </h3>
               </div>
 
               <OrnamentalGoldDivider className="my-0.5" />
 
-              <p className="font-cormorant-luxury text-base sm:text-lg text-[#4B3A29] max-w-[285px] leading-relaxed">
+              <p className="font-cormorant-luxury text-sm sm:text-base text-[#4B3A29] max-w-[285px] leading-relaxed">
                 {INVITATION_CONFIG.parentsInviteLine}
               </p>
             </motion.div>

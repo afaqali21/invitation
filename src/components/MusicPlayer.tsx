@@ -20,6 +20,8 @@ export default function MusicPlayer({
   onPlayingChange,
 }: MusicPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const hasAutoTriggeredRef = useRef(false);
+  const userPausedRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
@@ -56,15 +58,18 @@ export default function MusicPlayer({
   }, []);
 
   useEffect(() => {
-    if (triggerPlay && !isPlaying) {
+    if (triggerPlay && !hasAutoTriggeredRef.current && !userPausedRef.current) {
+      hasAutoTriggeredRef.current = true;
       playAudio();
     }
-  }, [triggerPlay, playAudio, isPlaying]);
+  }, [triggerPlay, playAudio]);
 
   const toggleMusic = () => {
     if (isPlaying) {
+      userPausedRef.current = true;
       pauseAudio();
     } else {
+      userPausedRef.current = false;
       playAudio();
     }
   };

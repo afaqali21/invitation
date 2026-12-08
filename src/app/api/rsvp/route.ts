@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { saveRsvp } from "@/lib/rsvp-storage";
+import { sendRsvpEmail } from "@/lib/rsvp-email";
 
 export const dynamic = "force-dynamic";
 
 /**
  * POST /api/rsvp
- * Receives guest RSVP submission and persists it in the private data store.
+ * Receives guest RSVP submission, persists it locally when writable,
+ * and sends an email notification to syedafaqali80@gmail.com.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -20,28 +22,62 @@ export async function POST(request: NextRequest) {
 
     const { guestName, attending, guestCount, message } = body;
 
-    const result = await saveRsvp({
-      guestName,
-      attending,
-      guestCount,
-      message,
+    let isUpdate = false;
+    let savedGuestName = String(guestName || "").trim();
+    let savedAttending: "accept" | "decline" =
+      attending === "decline" ? "decline" : "accept";
+    let savedGuestCount =
+      savedAttending === "accept" ? Number(guestCount) || 1 : 0;
+    let savedTimestamp = new Date().toISOString();
+
+    try {
+      const result = await saveRsvp({
+        guestName,
+        attending,
+        guestCount,
+        message,
+      });
+      isUpdate = result.isUpdate;
+      savedGuestName = result.record.guestName;
+      savedAttending = result.record.attending;
+      savedGuestCount = result.record.guestCount;
+      savedTimestamp = result.record.updatedAt;
+    } catch (storageErr: unknown) {
+      const err = storageErr as Error;
+      // Validation errors should still return 400; read-only filesystem errors on serverless hosts fall through to email
+      if (err.message !== "Unable to access RSVP storage.") {
+        throw storageErr;
+      }
+      console.warn(
+        "[RSVP] Local disk storage unavailable; continuing with email notification."
+      );
+    }
+
+    await sendRsvpEmail({
+      guestName: savedGuestName,
+      attending: savedAttending,
+      guestCount: savedGuestCount,
+      message: typeof message === "string" ? message.trim() : undefined,
+      isUpdate,
+      timestamp: savedTimestamp,
     });
 
     return NextResponse.json(
       {
         success: true,
-        message: result.isUpdate
+        message: isUpdate
           ? "Your RSVP has been gracefully updated!"
           : "Your RSVP has been successfully received!",
-        isUpdate: result.isUpdate,
-        guestName: result.record.guestName,
-        attending: result.record.attending,
+        isUpdate,
+        guestName: savedGuestName,
+        attending: savedAttending,
       },
       { status: 200 }
     );
   } catch (error: unknown) {
     const err = error as Error;
-    const message = err.message || "An unexpected error occurred while saving your RSVP.";
+    const message =
+      err.message || "An unexpected error occurred while saving your RSVP.";
     return NextResponse.json(
       {
         success: false,
