@@ -77,7 +77,7 @@ export default function Envelope({ isOpening, onOpen }: EnvelopeProps) {
           
           {/* Peeking Card Top Content */}
           <span className="font-cinzel-luxury text-[8px] sm:text-[9px] tracking-[0.3em] uppercase text-[#A37E36] font-medium pt-1">
-            Engagement Ceremony
+            Nikkah Ceremony
           </span>
           <div className="flex flex-col items-center justify-center my-0.5">
             <h4 className="font-serif-luxury text-base sm:text-lg text-[#2B231C] leading-tight font-medium tracking-wide">

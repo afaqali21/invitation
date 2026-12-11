@@ -182,6 +182,7 @@ export const INVITATION_CONFIG: NikkahInvitationConfig = {
       "Abdul Manan",
       "Junaid Akram",
       "Shoaib Aslam",
+      "Musa Shahzad",
     ],
   },
   closingText: "We look forward to celebrating this blessed occasion with you.",

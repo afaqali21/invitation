@@ -16,7 +16,7 @@ interface TimeLeft {
 
 /**
  * Calculates remaining time targeting the exact event date, time, and timezone.
- * Defaults to Asia/Karachi (UTC+5) for Pakistan engagement.
+ * Defaults to Asia/Karachi (UTC+5) for Pakistan Nikkah ceremony.
  */
 function getEventTargetEpoch(): number {
   if (INVITATION_CONFIG.targetDateISO) {

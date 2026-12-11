@@ -95,7 +95,7 @@ export default function DetailsScreen({ onBackToEnvelope }: DetailsScreenProps) 
           {/* Delicate Gold Motif Divider */}
           <GoldDivider className="my-3 sm:my-4 opacity-75" />
 
-          {/* Header 2: "You are warmly invited to the Engagement Ceremony of" */}
+          {/* Header 2: "You are warmly invited to the Nikkah Ceremony of" */}
           <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
