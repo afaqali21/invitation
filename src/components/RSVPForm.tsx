@@ -236,7 +236,7 @@ export default function RSVPForm() {
                     required
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
-                    placeholder="e.g., Mr. & Mrs. Tariq Khan"
+                    placeholder="e.g., Mr. & Mrs."
                     className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#DFC38A]/70 text-[#281F17] placeholder:text-[#9E8B7C] text-sm focus:outline-none focus:border-[#C59A45] focus:ring-2 focus:ring-[#C59A45]/20 transition-all shadow-xs"
                     disabled={isSubmitting}
                   />

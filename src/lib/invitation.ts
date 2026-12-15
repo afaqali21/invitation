@@ -121,7 +121,7 @@ export const INVITATION_CONFIG: NikkahInvitationConfig = {
   },
 
   // --- SCENE 5: EVENT DETAILS ---
-  date: "17 Jan 2026",
+  date: "17 Jan 2027",
   time: "07:00 pm",
   venueName: "PC Events, East Sadiq Canal Road RYK",
   venueAddress: "",

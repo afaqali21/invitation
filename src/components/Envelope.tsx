@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import WaxSealHearts from "./WaxSealHearts";
+import FloralWaxSeal from "./FloralWaxSeal";
 import { INVITATION_CONFIG } from "@/lib/invitation";
 
 interface EnvelopeProps {
@@ -225,14 +225,14 @@ export default function Envelope({ isOpening, onOpen }: EnvelopeProps) {
           />
         </motion.div>
 
-        {/* ================= GOLD WAX SEAL AT FLAP VERTEX ================= */}
+        {/* ================= FLORAL GOLD WAX SEAL AT FLAP VERTEX ================= */}
         <div
           className="absolute z-40 top-[56%] left-1/2 -translate-x-1/2 -translate-y-1/2"
         >
-          <WaxSealHearts
+          <FloralWaxSeal
             onClick={onOpen}
             isOpening={isOpening}
-            size={76}
+            size={78}
           />
         </div>
       </div>

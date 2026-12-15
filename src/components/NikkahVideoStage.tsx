@@ -379,7 +379,7 @@ export default function NikkahVideoStage({
               className="relative z-10 flex flex-col items-center justify-center gap-3.5 w-full"
             >
               <span className="font-cinzel-luxury text-[11px] tracking-[0.34em] uppercase text-[#8E671D] font-semibold">
-                Together With The Blessed Union Of
+                Together With The Blessed<br/> Union Of
               </span>
 
               <OrnamentalGoldDivider className="my-0.5" />
