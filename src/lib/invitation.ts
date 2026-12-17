@@ -161,7 +161,7 @@ export const INVITATION_CONFIG: NikkahInvitationConfig = {
   romanticQuote:
     "Your presence and duas will make our celebration even more special.",
   timezone: "Asia/Karachi",
-  targetDateISO: "2027-01-15T20:00:00+05:00",
+  targetDateISO: "2027-01-17T19:00:00+05:00",
   countdown: {
     heading: "Counting Down to the Blessed Nikkah",
     celebrationStartedMessage: "The Blessed Nikkah Is Here!",
@@ -171,7 +171,7 @@ export const INVITATION_CONFIG: NikkahInvitationConfig = {
   rsvp: {
     heading: "Will You Join Us?",
     subheading: "Your presence and duas mean the world to us.",
-    deadline: "[ADD DATE]",
+    deadline: "[]",
     maxGuests: 5,
     acceptLabel: "Joyfully Accept",
     declineLabel: "Regretfully Decline",
